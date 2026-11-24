@@ -120,8 +120,10 @@ extra thread). The first registration runs on a background thread, because Windo
 index a new shortcut and drops toasts sent before that: it waits until the id appears in the Apps folder, then
 shows the notification, so the tray stays responsive. An existing shortcut that carries another id is never
 overwritten.
-Pass `app_shortcut=False` if your installer already makes a shortcut with the id. Call
-`unregister_app_id(app_id)` from your uninstaller: it removes the key and the shortcut (only if the shortcut still
+Pass `app_shortcut=False` if your installer already makes a shortcut with the id, or if your app must not make
+one. Then `notify()` asks Windows' Apps folder whether the id is listed (about 7 ms) before each toast; when no
+shortcut carries it, Windows would accept the toast and never show it, so a balloon is shown instead (and
+`"balloon"` returned). Call `unregister_app_id(app_id)` from your uninstaller: it removes the key and the shortcut (only if the shortcut still
 carries that id).
 
 Buttons and the body click reach your callbacks while the app is running. If Windows reports toasts as disabled

@@ -4,6 +4,8 @@ All notable changes to puretech-tray are listed here.
 
 ## Unreleased
 
+- Fixed: with `app_shortcut=False`, a toast for an app id that Windows doesn't list in its Apps folder (no shortcut carries it) was sent anyway, and Windows 11 accepted it and never showed it, so the user saw nothing. `notify()` now checks the Apps folder first (about 7 ms) and shows a balloon instead, returning `"balloon"`; an id a shortcut carries (one an installer made) still gets its toast. On build 26200 a registry-only id was dropped in 5 of 5 tries, with and without a `CustomActivator`, while a listed id showed its toast and its button ran the callback.
+
 ## 0.1.0 - 2026-10-30
 
 - First version: a native Windows tray icon in pure ctypes with zero dependencies (Python 3.10+, Windows 10/11).

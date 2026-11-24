@@ -203,7 +203,7 @@ class Tray:
             if self._app_state == "registering":
                 self._app_waiting.append((title, text, actions, on_click, silent))
                 return "toast"
-            if self._app_state == "ready":
+            if self._app_state == "ready" and self._shell_lists_app():
                 try:
                     if self._toaster is None:
                         from .toast import Toaster
@@ -215,6 +215,18 @@ class Tray:
                     self._toaster_idle()        # e.g. notifications switched off: do not keep WinRT loaded
         self._balloon(title, text, on_click or (actions[0][1] if actions else None), silent)
         return "balloon"
+
+    def _shell_lists_app(self):
+        """Whether Windows lists the app id in its Apps folder. With app_shortcut=False nothing here makes it do
+        so, and Windows 11 accepts a toast for an id it doesn't list, then never shows it: such toasts go to a
+        balloon instead. Asked on every toast (about 7 ms), so a shortcut an installer makes later is picked up."""
+        if self.app_shortcut:
+            return True
+        from .shortcut import app_indexed
+        try:
+            return app_indexed(self.app_id)
+        except OSError:
+            return False
 
     def _app_args(self):
         return (self.app_id, self.app_name or self._tooltip or self.app_id, self.app_icon), \
