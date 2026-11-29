@@ -1,4 +1,4 @@
-# puretech-tray - (C) 2025 Pure Tech
+# puretech-tray - (C) 2025 Crisp Tech
 # Licensed under the MIT License
 
 """Start menu shortcuts that carry an AppUserModelID (System.AppUserModel.ID), written with plain ctypes COM.

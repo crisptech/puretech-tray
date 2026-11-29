@@ -1,4 +1,4 @@
-# puretech-tray - (C) 2025 Pure Tech
+# puretech-tray - (C) 2025 Crisp Tech
 # Licensed under the MIT License
 
 """The tray icon: a hidden window on its own thread, Shell_NotifyIconW (NOTIFYICON_VERSION_4), a native popup menu,

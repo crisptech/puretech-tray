@@ -1,4 +1,4 @@
-# puretech-tray - (C) 2025 Pure Tech
+# puretech-tray - (C) 2025 Crisp Tech
 # Licensed under the MIT License
 
 """Live tests: they add a real (briefly visible) tray icon. Set PURETECH_TRAY_NO_GUI=1 to skip them."""

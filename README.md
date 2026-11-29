@@ -188,4 +188,4 @@ Some tests add a real tray icon for a moment. Set `PURETECH_TRAY_NO_GUI=1` to sk
 
 ## License
 
-MIT, (C) 2025 Pure Tech. See [LICENSE](LICENSE).
+MIT, (C) 2025 Crisp Tech. See [LICENSE](LICENSE).

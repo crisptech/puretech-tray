@@ -1,4 +1,4 @@
-# puretech-tray - (C) 2025 Pure Tech
+# puretech-tray - (C) 2025 Crisp Tech
 # Licensed under the MIT License
 
 """A native Windows tray icon in pure ctypes: menus, dark mode, toasts. No dependencies."""

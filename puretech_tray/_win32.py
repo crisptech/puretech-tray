@@ -1,4 +1,4 @@
-# puretech-tray - (C) 2025 Pure Tech
+# puretech-tray - (C) 2025 Crisp Tech
 # Licensed under the MIT License
 
 """ctypes bindings for the bits of user32, shell32, gdi32, uxtheme and combase this package uses."""

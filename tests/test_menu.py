@@ -1,4 +1,4 @@
-# puretech-tray - (C) 2025 Pure Tech
+# puretech-tray - (C) 2025 Crisp Tech
 # Licensed under the MIT License
 
 from puretech_tray.menu import SEPARATOR, Item, Menu, call_with, find_default, resolve, walk
