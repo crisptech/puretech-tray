@@ -105,6 +105,17 @@ Callbacks run on the tray thread. Functions used for text, checked, enabled and 
 take a required argument and nothing otherwise (so `lambda r=rec: ...` keeps its default). Actions receive
 `(tray, item)`, `(tray)` or nothing, depending on how many arguments they take.
 
+If a callback, menu function, or toast handler raises an exception, the tray
+keeps running and logs the traceback to `puretech_tray`. If your app has no
+console (for example, when launched with `pythonw.exe`), add a file handler
+once before starting the tray. Choose a writable path for the log file:
+
+```python
+import logging
+handler = logging.FileHandler("tray.log", encoding="utf-8")
+logging.getLogger("puretech_tray").addHandler(handler)
+```
+
 ### Toasts
 
 Windows only shows toasts from a desktop (unpackaged) app when its AppUserModelID belongs to a Start menu
