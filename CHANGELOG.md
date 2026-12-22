@@ -4,6 +4,8 @@ All notable changes to puretech-tray are listed here.
 
 ## Unreleased
 
+- Added: `RGBA.from_ico(data, size=256)` reads existing Windows icons without Pillow.
+
 - Changed: Pure Tech is now Crisp Tech. The license, author details and about text name Crisp Tech, and links point to github.com/crisptech, where the project now lives (old links still forward).
 
 ## 0.1.0 - 2026-10-30
