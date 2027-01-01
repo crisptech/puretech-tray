@@ -216,3 +216,30 @@ def test_light_imports():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=root, timeout=60)
     assert out.stdout.strip() == "[]", out.stdout + out.stderr
+
+
+def _windows_loads(xml):
+    """Whether Windows' own XML parser takes the text. It parses only: nothing is shown."""
+    from ctypes import byref, c_void_p
+
+    from puretech_tray import _win32 as W
+    api = T._load()
+    api["RoInitialize"](1)
+    obj = c_void_p()
+    with T.HString("Windows.Data.Xml.Dom.XmlDocument") as name:
+        api["RoActivateInstance"](name, byref(obj))
+    loader = W.query(obj, W.guid("6cd0e74e-ee65-4489-9ebf-ca43e87ba637"))
+    with T.HString(xml) as text:
+        return W.com(loader, 6, c_void_p)(text) >= 0
+
+
+@pytest.mark.parametrize("text", ["\x1b[31mBuild failed\x1b[0m", "a\x00b", "a\x08b", "a\ud800b", "a\uffffb"])
+def test_windows_loads_text_xml_has_no_place_for(text):
+    xml = T.build_toast_xml(text, text, [(text, "a")])
+    assert _windows_loads(xml)
+    assert not _windows_loads(xml.replace("<text>", "<text>\x1b", 1))  # the check can fail
+
+
+def test_the_rest_of_the_text_stays():
+    root = ET.fromstring(T.build_toast_xml("a\tb\x1b\U0001f600 é", "", []))
+    assert next(root.iter("text")).text == "a\tb\U0001f600 é"
