@@ -4,6 +4,7 @@ All notable changes to puretech-tray are listed here.
 
 ## Unreleased
 
+- Added: `RGBA.from_ico(data, size=256)` reads a Windows icon without Pillow. Contributed by [@Iamtghatinasdas123](https://github.com/Iamtghatinasdas123) in [#5](https://github.com/crisptech/puretech-tray/pull/5).
 - Docs: how to see a callback's error in a program without a console. Contributed by [@Eljees](https://github.com/Eljees) in [#6](https://github.com/crisptech/puretech-tray/pull/6).
 
 ## 0.1.1 - 2026-12-31

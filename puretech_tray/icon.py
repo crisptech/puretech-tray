@@ -19,6 +19,12 @@ class RGBA:
     def __init__(self, data, width, height):
         self.data, self.width, self.height = bytes(data), int(width), int(height)
 
+    @classmethod
+    def from_ico(cls, data, size=256):
+        """Read the nearest native size from ICO bytes (32-bit DIB or 8-bit RGB/RGBA PNG)."""
+        from ._ico import decode
+        return cls(*decode(data, size))
+
     @property
     def size(self):
         return self.width, self.height

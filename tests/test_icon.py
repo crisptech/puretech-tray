@@ -117,3 +117,47 @@ def test_object_resize_failure_falls_back_to_pure():
             raise RuntimeError("no")
     data = solid((5, 6, 7, 255), 8, 8)
     assert I.prepare(Broken(data, (8, 8)), 4) == solid((7, 6, 5, 255), 4, 4)
+
+
+def _entry(payload, size=2):
+    return struct.pack("<HHHBBBBHHII", 0, 1, 1, size, size, 0, 0, 1, 32, len(payload), 22) + payload
+
+
+def test_from_ico_native_size_and_round_trip():
+    pixels = bytes(range(16))
+    blob = I.ico_bytes(I.RGBA(pixels, 2, 2), sizes=(1, 2, 4))
+    assert I.as_rgba(I.RGBA.from_ico(blob, 2)) == (pixels, 2, 2)
+    assert I.RGBA.from_ico(blob, 3).size == (4, 4)
+    assert I.RGBA.from_ico(blob, 1).size == (1, 1)
+
+
+def test_from_ico_legacy_mask_is_bottom_up_and_padded():
+    header = struct.pack("<IiiHHIIiiII", 40, 2, 4, 1, 32, 0, 24, 0, 0, 0, 0)
+    pixels = bytes([3, 2, 1, 0] * 2 + [6, 5, 4, 0] * 2)
+    mask = bytes([128, 0, 0, 0, 64, 0, 0, 0])
+    assert I.RGBA.from_ico(_entry(header + pixels + mask)).data == bytes([
+        4, 5, 6, 255, 4, 5, 6, 0, 1, 2, 3, 0, 1, 2, 3, 255,
+    ])
+
+
+def test_from_ico_png_filters():
+    import zlib
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    header = struct.pack(">IIBBBBB", 2, 2, 8, 6, 0, 0, 0)
+    # Sub on the first row and Up on the second.
+    rows = bytes([1, 1, 2, 3, 4, 4, 4, 4, 4, 2] + [8] * 8)
+    png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) +
+           chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
+    assert I.RGBA.from_ico(_entry(png)).data == bytes(range(1, 17))
+    with pytest.raises(ValueError):
+        I.RGBA.from_ico(_entry(png[:-1] + b"\0"))
+
+
+def test_from_ico_rejects_bad_directory_and_short_bitmap():
+    blob = I.ico_bytes((bytes(range(16)), 2, 2), sizes=(2,))
+    for invalid in (b"", blob[:20], blob[:-1], _entry(b"short"), blob[:18] + bytes(4) + blob[22:]):
+        with pytest.raises(ValueError):
+            I.RGBA.from_ico(invalid)
