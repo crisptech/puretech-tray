@@ -146,6 +146,12 @@ def make_hicon(bgra, w, h):
 
 def ico_bytes(icon, sizes=(16, 24, 32, 48, 256)):
     """A .ico file (32-bit BMP entries) with the given sizes, e.g. for a toast IconUri."""
+    sizes = tuple(sizes)
+    if not sizes:
+        raise ValueError("sizes must contain at least one icon size between 1 and 256")
+    for s in sizes:
+        if isinstance(s, bool) or not isinstance(s, int) or not (1 <= s <= 256):
+            raise ValueError(f"icon size must be an integer between 1 and 256, got {s!r}")
     data, w, h = as_rgba(icon)
     images = []
     for s in sizes:
