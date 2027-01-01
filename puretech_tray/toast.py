@@ -22,8 +22,13 @@ MAX_ACTIONS = 5                      # Windows shows at most five buttons
 _MARKER_VALUES = ("DisplayName", "IconUri", "Shortcut", "ShortcutCheck")
 
 # ---- XML -------------------------------------------------------------------------------------------------------
+import re
+
+_INVALID_XML_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
 def _escape(text):
-    return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    cleaned = _INVALID_XML_RE.sub("", str(text))
+    return cleaned.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 def _attr(text):
     return '"' + _escape(text).replace('"', "&quot;").replace("\n", "&#10;").replace("\r", "&#13;") \
