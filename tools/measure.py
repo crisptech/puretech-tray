@@ -1,4 +1,4 @@
-# puretech-tray - (C) 2025 Pure Tech
+# puretech-tray - (C) 2025 Crisp Tech
 # Licensed under the MIT License
 
 """Measure puretech-tray against pystray: import time, RAM, threads, icon-update latency, installed size.

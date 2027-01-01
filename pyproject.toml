@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "puretech-tray"
-version = "0.1.0"
+version = "0.1.1"
 description = "Native Windows tray icon in pure ctypes: menus with checkboxes, radio items and submenus, dark mode, toast notifications with buttons. Zero dependencies."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "Pure Tech" }]
+authors = [{ name = "Crisp Tech" }]
 keywords = ["tray", "systray", "notification area", "toast", "windows", "ctypes"]
 classifiers = [
     "Operating System :: Microsoft :: Windows :: Windows 10",
@@ -30,7 +30,7 @@ dependencies = []
 test = ["pytest"]
 
 [project.urls]
-Homepage = "https://github.com/puretechteam/puretech-tray"
+Homepage = "https://github.com/crisptech/puretech-tray"
 
 [tool.setuptools]
 packages = ["puretech_tray"]

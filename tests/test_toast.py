@@ -1,4 +1,4 @@
-# puretech-tray - (C) 2025 Pure Tech
+# puretech-tray - (C) 2025 Crisp Tech
 # Licensed under the MIT License
 
 import os
@@ -163,8 +163,8 @@ def test_registry_rejects_bad_ids(temp_base):
 
 
 def test_hstring_round_trip():
-    with T.HString("Pure Tech ✓") as h:
-        assert T.hstring_text(h) == "Pure Tech ✓"
+    with T.HString("Crisp Tech ✓") as h:
+        assert T.hstring_text(h) == "Crisp Tech ✓"
 
 
 def test_winrt_notifier_opens_without_registration():

@@ -2,9 +2,10 @@
 
 All notable changes to puretech-tray are listed here.
 
-## Unreleased
+## 0.1.1 - 2026-12-31
 
-- Fixed: with `app_shortcut=False`, a toast for an app id that Windows doesn't list in its Apps folder (no shortcut carries it) was sent anyway, and Windows 11 accepted it and never showed it, so the user saw nothing. `notify()` now checks the Apps folder first (about 7 ms) and shows a balloon instead, returning `"balloon"`; an id a shortcut carries (one an installer made) still gets its toast. On build 26200 a registry-only id was dropped in 5 of 5 tries, with and without a `CustomActivator`, while a listed id showed its toast and its button ran the callback.
+- Fixed: with `app_shortcut=False`, a toast for an app id that no Start menu shortcut carries was silently dropped by Windows. `notify()` now shows a balloon instead and returns `"balloon"`.
+- Changed: Pure Tech is now Crisp Tech. The license, author details and about text name Crisp Tech, and links point to github.com/crisptech, where the project now lives (old links still forward).
 
 ## 0.1.0 - 2026-10-30
 
