@@ -10,6 +10,7 @@ Button and body clicks reach Python while the app runs, through an Activated han
 
 import ctypes
 import os
+import re
 import threading
 import winreg
 from ctypes import POINTER, byref, c_void_p, wintypes
@@ -22,9 +23,9 @@ MAX_ACTIONS = 5                      # Windows shows at most five buttons
 _MARKER_VALUES = ("DisplayName", "IconUri", "Shortcut", "ShortcutCheck")
 
 # ---- XML -------------------------------------------------------------------------------------------------------
-import re
-
+# what XML 1.0 has no place for, escaped or not: control characters, lone surrogates, U+FFFE and U+FFFF
 _INVALID_XML_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
 
 def _escape(text):
     cleaned = _INVALID_XML_RE.sub("", str(text))
