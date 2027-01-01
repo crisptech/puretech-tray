@@ -2,6 +2,10 @@
 
 All notable changes to puretech-tray are listed here.
 
+## Unreleased
+
+- Fixed: a toast whose text holds characters XML can't carry is shown without them, instead of failing. Contributed by [@alessiocapelli9-max](https://github.com/alessiocapelli9-max) in [#12](https://github.com/crisptech/puretech-tray/pull/12).
+
 ## 0.1.1 - 2026-12-31
 
 - Fixed: with `app_shortcut=False`, a toast for an app id that no Start menu shortcut carries was silently dropped by Windows. `notify()` now shows a balloon instead and returns `"balloon"`.
