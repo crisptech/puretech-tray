@@ -2,6 +2,10 @@
 
 All notable changes to puretech-tray are listed here.
 
+## Unreleased
+
+- Fixed: `ico_bytes()` refuses an empty list of sizes and sizes outside 1 to 256 with a clear error. Contributed by [@alessiocapelli9-max](https://github.com/alessiocapelli9-max) in [#11](https://github.com/crisptech/puretech-tray/pull/11).
+
 ## 0.1.1 - 2026-12-31
 
 - Fixed: with `app_shortcut=False`, a toast for an app id that no Start menu shortcut carries was silently dropped by Windows. `notify()` now shows a balloon instead and returns `"balloon"`.
