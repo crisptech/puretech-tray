@@ -19,6 +19,12 @@ class RGBA:
     def __init__(self, data, width, height):
         self.data, self.width, self.height = bytes(data), int(width), int(height)
 
+    @classmethod
+    def from_ico(cls, data, size=256):
+        """Read the nearest native size from ICO bytes (32-bit DIB or 8-bit RGB/RGBA PNG)."""
+        from ._ico import decode
+        return cls(*decode(data, size))
+
     @property
     def size(self):
         return self.width, self.height
@@ -146,6 +152,12 @@ def make_hicon(bgra, w, h):
 
 def ico_bytes(icon, sizes=(16, 24, 32, 48, 256)):
     """A .ico file (32-bit BMP entries) with the given sizes, e.g. for a toast IconUri."""
+    sizes = tuple(sizes)
+    if not sizes:
+        raise ValueError("sizes must contain at least one icon size between 1 and 256")
+    for s in sizes:
+        if isinstance(s, bool) or not isinstance(s, int) or not (1 <= s <= 256):
+            raise ValueError(f"icon size must be an integer between 1 and 256, got {s!r}")
     data, w, h = as_rgba(icon)
     images = []
     for s in sizes:
