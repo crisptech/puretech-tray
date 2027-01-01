@@ -3,7 +3,7 @@
 
 """A native Windows tray icon in pure ctypes: menus, dark mode, toasts. No dependencies."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .icon import RGBA, ico_bytes
 from .menu import SEPARATOR, Item, Menu

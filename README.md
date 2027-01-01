@@ -3,8 +3,8 @@
 A native Windows tray icon for Python, written in pure ctypes. No dependencies.
 
 Menus with checkboxes, radio items and submenus, dark mode that follows Windows, live icon updates, and toast
-notifications whose buttons call your Python code. A drop-in style replacement for pystray on Windows that is
-smaller, lighter and does more (numbers below).
+notifications whose buttons call your Python code. It can replace pystray on Windows, with its own API (similar
+`Menu` and `Item`, but `Tray` in place of `Icon`), and is smaller and faster (numbers below).
 
 ## Features
 
@@ -36,8 +36,10 @@ smaller, lighter and does more (numbers below).
 
 ## Install
 
+Windows only. It is not on PyPI; install it from GitHub:
+
 ```bash
-pip install puretech-tray
+pip install "puretech-tray @ git+https://github.com/crisptech/puretech-tray"
 ```
 
 Or from a checkout:
@@ -52,6 +54,14 @@ pip install .
 from puretech_tray import Tray, Menu, Item, SEPARATOR, RGBA
 
 state = {"muted": False, "quality": "high"}
+pixels = bytes((255, 77, 94, 255)) * (64 * 64)        # a red 64x64 square, as RGBA bytes
+other_icon = RGBA(bytes((251, 191, 36, 255)) * (64 * 64), 64, 64)
+
+def open_folder():
+    print("open folder")
+
+def show_window():
+    print("show window")
 
 def set_quality(q):
     return lambda: state.update(quality=q)
@@ -80,6 +90,7 @@ tray.update(icon=other_icon, tooltip="My app: busy")
 tray.notify("Export finished", "clip.mkv, 12 MB",
             actions=[("Open folder", open_folder), ("Dismiss", lambda: None)],
             on_click=show_window)         # returns "toast" or "balloon"
+input("Press Enter to quit")
 tray.stop()
 ```
 
@@ -100,7 +111,7 @@ tray.stop()
 | `RGBA(data, width, height)` | Raw RGBA pixels as an icon. |
 | `RGBA.from_ico(data, size=256)` | Read ICO bytes at the nearest native width (larger on ties). Supports uncompressed 32-bit BMP and non-interlaced 8-bit RGB/RGBA PNG without a colour key. Invalid or unsupported entries raise `ValueError`. |
 | `ico_bytes(icon, sizes=...)` | A multi-size .ico file as bytes, e.g. for `app_icon`. |
-| `register_app_id(id, name, icon_path=None, *, shortcut=True, target=None, arguments=None)` / `unregister_app_id(id)` | Add or remove the per-user toast registration: the `HKCU\Software\Classes\AppUserModelId\<id>` key and the Start menu shortcut carrying the id. `Tray` does this for you. |
+| `register_app_id(app_id, display_name, icon_path=None, *, shortcut=True, target=None, arguments=None)` / `unregister_app_id(app_id)` | Add or remove the per-user toast registration: the `HKCU\Software\Classes\AppUserModelId\<id>` key and the Start menu shortcut carrying the id. `Tray` does this for you. |
 
 Callbacks run on the tray thread. Functions used for text, checked, enabled and visible receive the `Item` if they
 take a required argument and nothing otherwise (so `lambda r=rec: ...` keeps its default). Actions receive
@@ -121,8 +132,13 @@ extra thread). The first registration runs on a background thread, because Windo
 index a new shortcut and drops toasts sent before that: it waits until the id appears in the Apps folder, then
 shows the notification, so the tray stays responsive. An existing shortcut that carries another id is never
 overwritten.
-Pass `app_shortcut=False` if your installer already makes a shortcut with the id. Call
-`unregister_app_id(app_id)` from your uninstaller: it removes the key and the shortcut (only if the shortcut still
+
+Pass `app_shortcut=False` if your installer already makes a shortcut with the id, or if your app must not make
+one. Then `notify()` asks Windows' Apps folder whether the id is listed (about 7 ms) before each toast; when no
+shortcut carries it, Windows would accept the toast and never show it, so a balloon is shown instead (and
+`"balloon"` returned).
+
+Call `unregister_app_id(app_id)` from your uninstaller: it removes the key and the shortcut (only if the shortcut still
 carries that id).
 
 Buttons and the body click reach your callbacks while the app is running. If Windows reports toasts as disabled
