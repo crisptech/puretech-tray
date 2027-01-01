@@ -227,3 +227,39 @@ def test_failed_toast_releases_winrt_and_uses_a_balloon(tray, monkeypatch):
     tray._app_state = "ready"
     assert tray.notify("t", "x") == "balloon"
     assert _FailingToaster.instances[-1].closed and tray._toaster is None
+
+
+class _RecordingToaster:
+    shown = []
+
+    def __init__(self, *args):
+        self.live = 0
+
+    def show(self, title, *args, **kwargs):
+        _RecordingToaster.shown.append(title)
+
+    def close(self):
+        pass
+
+
+@pytest.mark.parametrize("listed", [False, True])
+def test_a_registry_only_id_windows_does_not_list_gets_a_balloon(tray, monkeypatch, listed):
+    """With app_shortcut=False, a toast for an id Windows doesn't list in its Apps folder was sent anyway: Windows 11
+    accepts it and never shows it, so the user saw nothing. It is a balloon now; a listed id still gets the toast."""
+    from puretech_tray import shortcut, toast
+    asked = []
+    monkeypatch.setattr(toast, "Toaster", _RecordingToaster)
+    monkeypatch.setattr(shortcut, "app_indexed", lambda app_id: asked.append(app_id) or listed)
+    _RecordingToaster.shown.clear()
+    tray.app_id, tray.app_shortcut, tray._app_state = "PureTech.NotListed", False, "ready"
+    got = tray.notify("t", "x", actions=[("A", lambda: None)])
+    assert asked == ["PureTech.NotListed"]
+    assert (got, _RecordingToaster.shown) == (("toast", ["t"]) if listed else ("balloon", []))
+
+
+def test_an_id_with_its_own_shortcut_never_asks_the_apps_folder(tray, monkeypatch):
+    from puretech_tray import shortcut, toast
+    monkeypatch.setattr(toast, "Toaster", _RecordingToaster)
+    monkeypatch.setattr(shortcut, "app_indexed", lambda app_id: pytest.fail("asked the Apps folder"))
+    tray.app_id, tray.app_shortcut, tray._app_state = "PureTech.WithShortcut", True, "ready"
+    assert tray.notify("t", "x") == "toast"

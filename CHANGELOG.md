@@ -4,6 +4,11 @@ All notable changes to puretech-tray are listed here.
 
 ## Unreleased
 
+- Docs: how to see a callback's error in a program without a console. Contributed by [@Eljees](https://github.com/Eljees) in [#6](https://github.com/crisptech/puretech-tray/pull/6).
+
+## 0.1.1 - 2026-12-31
+
+- Fixed: with `app_shortcut=False`, a toast for an app id that no Start menu shortcut carries was silently dropped by Windows. `notify()` now shows a balloon instead and returns `"balloon"`.
 - Changed: Pure Tech is now Crisp Tech. The license, author details and about text name Crisp Tech, and links point to github.com/crisptech, where the project now lives (old links still forward).
 
 ## 0.1.0 - 2026-10-30
