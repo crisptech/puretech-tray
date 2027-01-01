@@ -69,7 +69,7 @@ def test_explorer_restart_is_recovered(tray):
     assert wait(lambda: tray.icon_rect() is None)
     W.PostMessageW(tray.hwnd, W.RegisterWindowMessageW("TaskbarCreated"), 0, 0)
     assert wait(lambda: tray.icon_rect() is not None)
-    assert tray.visible
+    assert wait(lambda: tray.visible)  # set just after the icon is back
 
 
 def test_calls_are_marshalled_to_the_tray_thread(tray):
