@@ -119,6 +119,15 @@ def test_object_resize_failure_falls_back_to_pure():
     assert I.prepare(Broken(data, (8, 8)), 4) == solid((7, 6, 5, 255), 4, 4)
 
 
+@pytest.mark.parametrize("sizes", [(), (0,), (16, 257), (-1,), (16.0,), ("16",), (True,)])
+def test_ico_bytes_refuses_sizes_an_icon_cannot_have(sizes):
+    with pytest.raises(ValueError, match="between 1 and 256"):
+        I.ico_bytes((bytes(16), 2, 2), sizes=sizes)
+
+
+def test_ico_bytes_takes_any_iterable_of_sizes():
+    blob = I.ico_bytes((bytes(16), 2, 2), sizes=(s for s in (1, 256)))
+    assert struct.unpack_from("<HHH", blob) == (0, 1, 2)
 def _entry(payload, size=2):
     return struct.pack("<HHHBBBBHHII", 0, 1, 1, size, size, 0, 0, 1, 32, len(payload), 22) + payload
 
