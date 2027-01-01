@@ -109,12 +109,24 @@ tray.stop()
 | `Menu(*items)` / `Menu(fn)` | A menu, or one whose items `fn()` returns each time it opens. |
 | `SEPARATOR` | A separator line (also `Menu.SEPARATOR`). |
 | `RGBA(data, width, height)` | Raw RGBA pixels as an icon. |
+| `RGBA.from_ico(data, size=256)` | Read ICO bytes at the nearest native width (larger on ties). Supports uncompressed 32-bit BMP and non-interlaced 8-bit RGB/RGBA PNG without a colour key. Invalid or unsupported entries raise `ValueError`. |
 | `ico_bytes(icon, sizes=...)` | A multi-size .ico file as bytes, e.g. for `app_icon`. |
 | `register_app_id(app_id, display_name, icon_path=None, *, shortcut=True, target=None, arguments=None)` / `unregister_app_id(app_id)` | Add or remove the per-user toast registration: the `HKCU\Software\Classes\AppUserModelId\<id>` key and the Start menu shortcut carrying the id. `Tray` does this for you. |
 
 Callbacks run on the tray thread. Functions used for text, checked, enabled and visible receive the `Item` if they
 take a required argument and nothing otherwise (so `lambda r=rec: ...` keeps its default). Actions receive
 `(tray, item)`, `(tray)` or nothing, depending on how many arguments they take.
+
+If a callback, menu function, or toast handler raises an exception, the tray
+keeps running and logs the traceback to `puretech_tray`. If your app has no
+console (for example, when launched with `pythonw.exe`), add a file handler
+once before starting the tray. Choose a writable path for the log file:
+
+```python
+import logging
+handler = logging.FileHandler("tray.log", encoding="utf-8")
+logging.getLogger("puretech_tray").addHandler(handler)
+```
 
 ### Toasts
 
