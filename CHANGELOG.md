@@ -2,6 +2,10 @@
 
 All notable changes to puretech-tray are listed here.
 
+## Unreleased
+
+- Added: `RGBA.from_ico(data, size=256)` reads a Windows icon without Pillow. Contributed by [@Iamtghatinasdas123](https://github.com/Iamtghatinasdas123) in [#5](https://github.com/crisptech/puretech-tray/pull/5).
+
 ## 0.1.1 - 2026-12-31
 
 - Fixed: with `app_shortcut=False`, a toast for an app id that no Start menu shortcut carries was silently dropped by Windows. `notify()` now shows a balloon instead and returns `"balloon"`.
